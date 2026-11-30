@@ -1,0 +1,180 @@
+# 🛍️ Shamel Elcood | متجر شامل الكود
+
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Architecture](https://img.shields.io/badge/Architecture-Clean%20%2F%20Feature--First-success)](https://flutter.dev)
+[![State Management](https://img.shields.io/badge/State%20Management-BLoC%20%2F%20Cubit-blueviolet)](https://bloclibrary.dev)
+[![Networking](https://img.shields.io/badge/Networking-Dio-blue)](https://pub.dev/packages/dio)
+[![Persistence](https://img.shields.io/badge/Storage-SharedPreferences-orange)](https://pub.dev/packages/shared_preferences)
+[![Analyzer](https://img.shields.io/badge/flutter%20analyze-0%20issues-brightgreen)](https://flutter.dev)
+
+A modern, production-grade E-Commerce mobile application built with **Flutter**, following **Clean Architecture**, **Feature-First design**, and the **BLoC / Cubit** pattern.
+
+> 💼 **Technical Assessment Submission for ELKOOD Software Solutions.**
+
+---
+
+## 📑 جدول المحتويات / Table of Contents
+- [🌟 الميزات والركائز الهندسية (Key Architectural Pillars)](#-الميزات-والركائز-الهندسية-key-architectural-pillars)
+- [📱 شاشات ووظائف التطبيق (Features & Modules)](#-شاشات-ووظائف-التطبيق-features--modules)
+- [🏗️ الهيكل البرمجي (Project Directory Structure)](#️-الهيكل-البرمجي-project-directory-structure)
+- [🔐 بيانات الحساب التجريبي (Demo Credentials)](#-بيانات-الحساب-التجريبي-demo-credentials)
+- [🚀 خطوات التشغيل والبناء (Getting Started & Build)](#-خطوات-التشغيل-والبناء-getting-started--build)
+
+---
+
+## 🌟 الميزات والركائز الهندسية (Key Architectural Pillars)
+
+### 1. معمارية الكود النظيف والميزات المنفصلة (Clean Architecture & Feature-First)
+- تم تقسيم المشروع وفق أفضل الممارسات إلى طبقات واضحة:
+  - **`Presentation Layer`**: الشاشات، الويدجتس المعزولة، وإدارة الحالة عبر الكيوبت.
+  - **`Domain / Repository Interface Layer`**: عقود البيانات المجردة (Abstract Repositories).
+  - **`Data Layer`**: الموديلات (`Models`)، تنفيذ المستودعات (`Repo Implementations`)، والتعامل مع الشبكة والتخزين.
+- كل ميزة (`Feature`) مستقلة تماماً وقابلة للاختبار والصيانة والتوسيع المستقبلي.
+
+### 2. إدارة الحالة المتقدمة (BLoC / Cubit State Management)
+- إدارة حالة تفاعلية ومحكمة تفصل منطق الأعمال (Business Logic) كلياً عن واجهة المستخدم (UI).
+- استخدام تدفقات حالات واضحة (`Initial`, `Loading`, `Success`, `Failure`) مع معالجة فورية للتحديثات.
+- حقن التبعيات بأسلوب نظيف عبر **`GetIt`** (`Service Locator`).
+
+### 3. دعم كامل لثيمين (Dual Dynamic Theming - Dark & Light)
+- **الوضع الليلي (Dark Mode)**: هو **الثيم الافتراضي** للتطبيق، مصمم بدرجات ألوان داكنة فاخرة مريحة للعين وتدعم شاشات OLED.
+- **الوضع النهاري (Light Mode)**: متناسق وأنيق.
+- التبديل الفوري في الوقت الفعلي مع حفظ الثيم المختار في التخزين المحلي واستعادته تلقائياً عند فتح التطبيق.
+
+### 4. التوطين واللغات (Dual Native Localization - Arabic & English)
+- **اللغة العربية**: هي **اللغة الافتراضية** للتطبيق وتدعم الاتجاه الكامل من اليمين لليسار (**RTL**).
+- **اللغة الإنجليزية**: مدعومة بالكامل مع قلب الاتجاه تلقائياً (**LTR**).
+- اعتماد النظام الرسمي لفلاتر (`flutter_localizations` و `.arb`) لضمان سرعة الأداء وعدم الاعتماد على مكتبات خارجية غير مستقرة.
+
+### 5. التخزين المحلي والحفظ السحابي (Local Persistence & Caching)
+- استخدام مكتبة **`SharedPreferences`** مغلفة بخدمة موحدة `CacheHelper`:
+  - حفظ رمز الوصول (JWT Access Token) واستمرارية تسجيل الدخول التلقائي (Auto-Login).
+  - حفظ وتحديث كائن بيانات المستخدم (`UserModel`).
+  - **المفضلة المحلية (Local Favorites)**: تم تصميم نظام تخزين محلي ذكي لقائمة المنتجات المفضلة مع استجابة فورية وتحديث الأيقونات حتى مع إعادة تشغيل التطبيق.
+
+### 6. شبكة اتصال متينة ومعالجة أخطاء شاملة (Robust Networking & Failure Handling)
+- استخدام عميل **`Dio`** مع إعداد المهلات المتقدمة (`Connect/Receive Timeouts`) والترويسات الموحدة (`Authorization Headers`).
+- نظام معالجة أخطاء شامل `ServerFailure` يقوم باعتراض جميع استثناءات السيرفر (`400, 401, 403, 404, 500, SocketException, Timeout`) وتحويلها إلى رسائل مفهومة ودقيقة للمستخدم.
+
+### 7. شيمر موحد وأنيميشن سينمائي عالي الأداء (Micro-Animations & Shimmer Suite)
+- **60 / 120 FPS Transitions**: انتقالات عتادية مباشرة مبنية باستخدام محرك فلاتر الأصلي (`FadeTransition`, `SlideTransition`, `ScaleTransition`) بدون أي استهلاك زائد للذاكرة.
+- **AppTypewriterText**: تأثير الكتابة الحية حرفاً بحرف للنصوص الترحيبية وعناوين الواجهات.
+- **CustomShimmer Suite**: نظام هياكل تحميل متزامن موحد (`CategoryShimmer`, `ProductGridShimmer`, `OrdersListShimmer`, `ProductDetailsShimmer`) يتكيف تلقائياً مع الثيم الليلي والنهاري.
+
+### 8. تصميم متجاوب لجميع الشاشات (Full Responsive Engine)
+- محرك استجابة مخصص `AppResponsive` بأبعاد الفيجما القياسية (`375x812`).
+- استخدام الامتدادات الذكية (`.rW`, `.rH`, `.rSp`) في كافة الأحجام والخطوط والمسافات والحواف لضمان مطابقة بكسلية مثالية على جميع مقاسات الهواتف والأجهزة اللوحية.
+
+---
+
+## 📱 شاشات ووظائف التطبيق (Features & Modules)
+
+1. **المصادقة (Authentication):**
+   - تسجيل الدخول مع فحص صلاحية التوكن وتشفيره (`JWT`).
+   - خيار تعبئة الحساب التجريبي السريع بنقرة واحدة لتسهيل تجربة المراجعين.
+   - إنشاء حساب جديد مع التحقق الصارم من الحقول (`Form Validation`).
+   - استعادة كلمة المرور بتصميم زجاجي أنيق (`Glassmorphism`).
+
+2. **الرئيسية والمتجر (Home & Store):**
+   - شريط مخصص يرحب بالمستخدم بالاسم والصورة الرمزية.
+   - قائمة التصنيفات التفاعلية مع دعم السحب الأفقي.
+   - شبكة المنتجات المتجاوبة مع عرض التقييم بالنجوم والسعر وأزرار المفضلة الحية.
+
+3. **تفاصيل وتصنيفات المنتجات (Categories & Products):**
+   - صفحة استعراض منتجات كل قسم على حدة.
+   - صفحة تفاصيل المنتج الكاملة متضمنة سلايدر الصور والوصف وسعر المنتج وإضافته للسلة بنقرة واحدة.
+
+4. **البحث المباشر (Instant Search):**
+   - محرك بحث متقدم مع ميزة الفلترة الفورية والتلميحات البحثية الشائعة.
+
+5. **إدارة السلة والطلبات (Cart & Orders):**
+   - استعراض المنتجات المضافة للسلة وحساب الإجمالي تلقائياً.
+   - واجهة قائمة طلباتي السابقة مع إمكانية استعراض تفاصيل الطلب وتعديله أو حذفه.
+
+6. **المفضلة (Favorites):**
+   - شبكة مخصصة للمنتجات المفضلة مع حفظها محلياً في الكاش وإمكانية الإضافة والحذف الفوري.
+
+7. **الإعدادات والملف الشخصي (Settings & User Profile):**
+   - بطاقة الملف الشخصي التفاعلية.
+   - التبديل الفوري بين الوضع الليلي والنهاري.
+   - التبديل بين اللغتين العربية والإنجليزية.
+   - صفحة تفاصيل الحساب الكاملة مع إمكانية تحديث البيانات وحذف الحساب وتسجيل الخروج الآمن.
+
+---
+
+## 🏗️ الهيكل البرمجي (Project Directory Structure)
+
+```text
+lib/
+├── core/
+│   ├── constants/             # الأبعاد والاستجابة (AppResponsive, AppGap, AppRadius)
+│   ├── errors/                # معالجة الأخطاء الموحدة (Failure, ServerFailure)
+│   ├── localization/          # ملفات الترجمة والكيوبت (l10n, ARB, LocalizationCubit)
+│   ├── router/                # إعدادات التوجيه وحماية المسارات (GoRouter, AppPageName)
+│   ├── services/              # خدمات الشبكة والتخزين (ApiServerElcood, CacheHelper, TokenDecoderService)
+│   ├── theme/                 # الثيم الليلي والنهاري (AppTheme)
+│   ├── utils/                 # ثوابت ومساعدين وستايلات (AppTextStyle, Consts, UserHelper, ToastHelper)
+│   └── wigets/                # الويدجتس العامة المشتركة (AppAnimate, CustomShimmer, CategoryProductCard, ...)
+├── features/
+│   ├── auth/                  # المصادقة (تسجيل الدخول، إنشاء الحساب، استعادة كلمة المرور)
+│   ├── category/              # الأقسام وتفاصيلها وإدارتها
+│   ├── favorites/             # المفضلة والتخزين المحلي
+│   ├── home/                  # الواجهة الرئيسية والهيدر
+│   ├── main/                  # شريط التنقل السفلي والتنقل بين التبويبات (MainBlocBuilder)
+│   ├── order/                 # السلة، إدارة الطلبات، وقائمة طلباتي
+│   ├── product/               # المنتجات وتفاصيلها وإدارتها
+│   ├── search/                # البحث المباشر في الكتالوج
+│   └── setting/               # الإعدادات، الثيم، اللغات، وإدارة وتفاصيل الحساب
+└── main.dart                  # نقطة انطلاق التطبيق وتهيئة الخدمات ومزودي الحالة
+```
+
+---
+
+## 🔐 بيانات الحساب التجريبي (Demo Credentials)
+
+لتسهيل تجربة واختبار كافة وظائف التطبيق، يمكن استخدام بيانات الحساب المعتمدة من الـ API أو استخدام زر **`⚡ حساب تجريبي`** المتوفر في واجهة تسجيل الدخول:
+
+- **Username:** `mor_2314`
+- **Password:** `83r5^_`
+
+---
+
+## 🚀 خطوات التشغيل والبناء (Getting Started & Build)
+
+### 1. المتطلبات الأساسية
+- تثبيت Flutter SDK (الإصدار 3.24+ أو أحدث).
+- بيئة تطوير (VS Code أو Android Studio).
+
+### 2. تثبيت الحزم وتشغيل التطبيق
+```bash
+# استنساخ المستودع
+git clone <repository_url>
+
+# الانتقال للمجلد
+cd test_elcood
+
+# تحميل الحزم البرمجية
+flutter pub get
+
+# تشغيل التطبيق في وضع التطوير
+flutter run
+```
+
+### 3. فحص نظافة الكود (Static Code Analysis)
+```bash
+flutter analyze
+# Result: No issues found! (0 errors, 0 warnings)
+```
+
+### 4. استخراج نسخة التطبيق المنفذ (Build Release APK)
+```bash
+flutter build apk --release
+```
+*يتم إنشاء ملف الـ APK النهائي بنجاح في المسار:*  
+`build/app/outputs/flutter-apk/app-release.apk`
+
+---
+
+### 👨‍💻 تم التطوير والإعداد بواسطة:
+**مرشح وظيفة Flutter Developer لدى شركة ELKOOD للحلول البرمجية**
